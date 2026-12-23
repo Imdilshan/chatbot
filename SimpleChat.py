@@ -1,6 +1,11 @@
 # Web search Agent
 from ddgs import DDGS
-from ddgs import DDGS
+import json
+
+def save_json(chat_history):
+    with open("query_chat_history.json", "w") as file:
+        json.dump(chat_history, file, indent=4)
+
 
 def web_agent(query):
     try:
@@ -66,3 +71,7 @@ while True:
         print(web_result)
     else:
         print("Unable to Classify")
+
+    chat_history["HumanMessage"].append(query)
+    chat_history["AIMessage"].append(response)
+    save_json(chat_history)
